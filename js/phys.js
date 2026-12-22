@@ -1,6 +1,6 @@
 // バイクの物理と、コンピューターの乗り手（three に依存しない。node でも動く）
-import { CFG } from './cfg.js?v=20261222c';
-import { clamp, lerp, smooth, damp, angDiff, noise } from './util.js?v=20261222c';
+import { CFG } from './cfg.js?v=20261222d';
+import { clamp, lerp, smooth, damp, angDiff, noise } from './util.js?v=20261222d';
 const B = CFG.bike, _n = { x: 0, y: 1, z: 0 }, _p = {};
 
 export function makeBike(tr, s, lat, id) {

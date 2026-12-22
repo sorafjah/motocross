@@ -1,13 +1,13 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-import { CFG, COURSES, VERSION } from './cfg.js?v=20261222c';
-import { clamp, lerp, smooth, damp, angDiff, rng } from './util.js?v=20261222c';
-import { buildTrack } from './track.js?v=20261222c';
-import { makeBike, stepBike, stepAI, track, respawn, pilot, collide } from './phys.js?v=20261222c';
-import { World, FIN, GATE } from './world.js?v=20261222c';
-import { BikeModel } from './bike.js?v=20261222c';
-import { RiderModel, J } from './rider.js?v=20261222c';
-import { FX } from './fx.js?v=20261222c';
-import { Sound } from './audio.js?v=20261222c';
+import { CFG, COURSES, VERSION } from './cfg.js?v=20261222d';
+import { clamp, lerp, smooth, damp, angDiff, rng } from './util.js?v=20261222d';
+import { buildTrack } from './track.js?v=20261222d';
+import { makeBike, stepBike, stepAI, track, respawn, pilot, collide } from './phys.js?v=20261222d';
+import { World, FIN, GATE } from './world.js?v=20261222d';
+import { BikeModel } from './bike.js?v=20261222d';
+import { RiderModel, J } from './rider.js?v=20261222d';
+import { FX } from './fx.js?v=20261222d';
+import { Sound } from './audio.js?v=20261222d';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), touch = Q.has('touch') || matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
 document.body.classList.toggle('nokey', touch); $('ver').textContent = 'v' + VERSION;
@@ -49,7 +49,7 @@ for (const id of ['menu', 'result']) new MutationObserver(panel).observe($(id), 
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 
 // ---- 状態 ----
-const S = { mode: 'load', course: 0, level: 1, t: 0, count: 0, view: 0, paused: false, slow: 1, frames: 0, fin: [], best: null, shake: 0, manual: false };
+const S = { mode: 'load', course: 0, level: 1, t: 0, count: 0, view: 1, paused: false, slow: 1, frames: 0, fin: [], best: null, shake: 0, manual: false };
 let tr, world, fx, bikes = [], snd = new Sound();
 const models = STY.map(s => { const o = { dirt: { value: new THREE.Color() } }; o.bike = new BikeModel(s, o.dirt); o.rider = new RiderModel(s, o.dirt); scene.add(o.bike.root, o.rider.mesh); o.bike.root.rotation.order = 'YXZ'; o.air = 0; o.pvy = 0; o.ac = 0; o.body = null; return o; });
 const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 31); r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(0.55, 'rgba(0,0,0,.34)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -82,7 +82,7 @@ cv.addEventListener('pointermove', e => { if (e.pointerId === T.id) stick(e.clie
 const up = e => { if (e.pointerId === T.id) { T.id = null; T.x = T.y = 0; $('knob').style.transform = ''; } if (ptr.delete(e.pointerId)) syncBtn(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 document.addEventListener('gesturestart', e => e.preventDefault()); document.addEventListener('touchmove', e => { if (!e.target.closest('.card')) e.preventDefault(); }, { passive: false }); { let lt = 0; document.addEventListener('touchend', e => { const n = Date.now(); if (n - lt < 300 && !e.target.closest('button')) e.preventDefault(); lt = n; }, { passive: false }); } document.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('dblclick', e => e.preventDefault());
 const VN = ['うしろから', 'たかいところから', 'ちかく', 'ヘルメット'];
-function view() { S.view = (S.view + 1) % 4; S.camA = null; toast('カメラ：' + VN[S.view], S.view === 1 ? 'さきの コースが みえる' : ''); }
+function view() { S.view = [2, 0, 3, 1][S.view]; S.camA = null; toast('カメラ：' + VN[S.view], S.view === 1 ? 'さきの コースが みえる' : ''); }
 $('bView').onclick = () => { view(); snd.ui(); }; $('bSnd').onclick = () => { snd.setMute(!snd.mute); $('bSnd').classList.toggle('off', snd.mute); }; $('bHelp').onclick = () => { if (S.mode === 'menu' || S.mode === 'load' || !$('result').classList.contains('hide')) return; if (S.help) { start(); return; } S.help = true; S.paused = true; snd.quiet(); $('menu').classList.remove('hide'); $('go').textContent = 'つづける'; lock(true); };
 $('go').onclick = start; $('again').onclick = start; $('back').onclick = menu;
 const LT = { 1: 'アクセルは じどう。まがるだけ。ころばない。', 2: 'じぶんで アクセルと ブレーキ。すこし てだすけが つく。', 3: 'てだすけなし。かたむきも じぶんで。ライバルが はやい。3しゅう。' };

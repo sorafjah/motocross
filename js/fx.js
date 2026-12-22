@@ -1,7 +1,7 @@
 // 土けむり・はねる土・タイヤのあと
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-import { puffTex } from './tex.js?v=20261222c';
-import { clamp } from './util.js?v=20261222c';
+import { puffTex } from './tex.js?v=20261222d';
+import { clamp } from './util.js?v=20261222d';
 export class FX {
   constructor(scene, tr, th, q) {
     this.tr = tr; this.g = new THREE.Group(); scene.add(this.g); this.N = q.dust; this.i = 0; const n = this.N;
