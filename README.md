@@ -1,4 +1,4 @@
-# 激走モトクロス
+# 激走！モトクロス
 
 スマホ・タブレット・PCで遊べる3Dモトクロスレースです。
 https://sorafjah.github.io/motocross/
