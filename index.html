@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>激走モトクロス</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#14100c">
+<meta name="description" content="どろをはねて、ジャンプでとぶ。本格3Dモトクロスレース。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261222">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+"./js/util.js":"./js/util.js?v=20261222","./js/cfg.js":"./js/cfg.js?v=20261222","./js/track.js":"./js/track.js?v=20261222","./js/phys.js":"./js/phys.js?v=20261222","./js/geo.js":"./js/geo.js?v=20261222","./js/bike.js":"./js/bike.js?v=20261222","./js/rider.js":"./js/rider.js?v=20261222","./js/tex.js":"./js/tex.js?v=20261222","./js/sky.js":"./js/sky.js?v=20261222","./js/world.js":"./js/world.js?v=20261222","./js/fx.js":"./js/fx.js?v=20261222","./js/audio.js":"./js/audio.js?v=20261222"
+}}</script>
+</head>
+<body>
+<!-- build 2026-12-22 -->
+<canvas id="cv"></canvas><div id="vig"></div><div id="flash"></div>
+
+<div id="hud" class="hide">
+  <div id="pos"><b id="posN">1</b><i id="posS">い</i><span id="posT">/10</span></div>
+  <div id="lap"><div><small>しゅう</small><b id="lapN">1</b><span id="lapT">/2</span></div><div id="time">0:00.0</div><div id="gap"></div></div>
+  <canvas id="map" width="240" height="180"></canvas>
+  <div id="meter"><canvas id="gauge" width="280" height="280"></canvas><b id="kmh">0</b><small>km/h</small><i id="gear">1</i></div>
+  <div id="guide"><span></span><em id="gtx"></em></div>
+</div>
+<div id="toast"></div><div id="count"></div>
+<div id="top"><button id="bView" aria-label="カメラ"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="bSnd" aria-label="おと"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a8 8 0 0 1 0 10.8"/><path class="x" d="M15.5 9.5l5 5m0-5l-5 5"/></svg></button><button id="bHelp" aria-label="あそびかた">？</button></div>
+
+<div id="ctl" class="hide">
+  <div id="stick"><i class="l"></i><i class="r"></i><div id="knob"></div></div>
+  <button class="pb" id="pJump" data-k="pop"><svg viewBox="0 0 24 24"><path d="M12 4l6 7h-3.6v8H9.6v-8H6z"/></svg><span>ジャンプ</span></button>
+  <button class="pb" id="pBrk" data-k="brake"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>ブレーキ</span></button>
+  <button class="pb" id="pGas" data-k="gas"><svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke-width="3.2"/></svg><span>アクセル</span></button>
+</div>
+
+<div id="menu">
+  <div class="card">
+    <header><h1><ruby>激走<rt>げきそう</rt></ruby>モトクロス</h1><p>どろをはねて、ジャンプでとべ！ 10<ruby>台<rt>だい</rt></ruby>のバイクレース</p></header>
+    <div class="cols">
+      <section class="how">
+        <h2>あそびかた</h2>
+        <div class="touch">
+          <div class="row"><span class="ic st"><i></i></span><p><b>スティック</b> ← → でまがる<br><small>とんでいるとき ↑↓ で バイクのかたむき</small></p></div>
+          <div class="row"><span class="ic g">≫</span><p><b>アクセル</b> おしているあいだ はしる</p></div>
+          <div class="row"><span class="ic b">■</span><p><b>ブレーキ</b> まがりかどの てまえで</p></div>
+          <div class="row"><span class="ic j">↑</span><p><b>ジャンプ</b> さかの てっぺんで おすと たかくとぶ</p></div>
+        </div>
+        <div class="keys">
+          <div class="row"><span class="kb">←</span><span class="kb">→</span><p><b>まがる</b></p></div>
+          <div class="row"><span class="kb">↑</span><p><b>アクセル</b></p><span class="kb">↓</span><p><b>ブレーキ</b></p></div>
+          <div class="row"><span class="kb w">スペース</span><p><b>ジャンプ</b> さかの てっぺんで</p></div>
+          <div class="row"><span class="kb">W</span><span class="kb">S</span><p>とんでいるときの かたむき</p><span class="kb">C</span><p>カメラ</p></div>
+        </div>
+        <div class="tip"><svg viewBox="0 0 220 58"><path d="M0 52h28c18 0 26-26 40-30h62c14 2 34 30 52 30h38" class="gr"/><path d="M62 22C90 0 126 4 158 38" class="ar"/><path d="M150 38l9 2-1-9" class="ar"/></svg><p><b>くだりざかに おりる</b>と はやい！ とびすぎると スピードがおちる</p></div>
+      </section>
+      <section class="sel">
+        <h2>コース</h2><div class="opts" id="oCourse"></div>
+        <h2>レベル</h2><div class="opts" id="oLevel"></div><p id="lvTx"></p>
+        <button id="go"><ruby>始<rt>はじ</rt></ruby>める</button>
+      </section>
+    </div>
+    <span class="ver" id="ver"></span>
+  </div>
+</div>
+<div id="result" class="hide"><div class="card"><h1 id="rT"></h1><div id="rB"></div><ol id="rL"></ol><div class="btns"><button id="again">もういちど</button><button id="back" class="sub">コースをえらぶ</button></div></div></div>
+<div id="load"><b>コースを つくっています</b><div><i id="lb"></i></div></div>
+<div id="rot"><div class="ph"></div><p><ruby>横向<rt>よこむ</rt></ruby>きに してね</p></div>
+<script type="module" src="js/main.js?v=20261222"></script>
+</body></html>
