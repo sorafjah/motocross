@@ -1,5 +1,5 @@
 // 調整値はここにまとめる
-export const VERSION = '2026-12-22b';
+export const VERSION = '2026-12-22c';
 export const CFG = {
   race: { laps: 3, riders: 6 },
   grid: { cell: 0.5, chunk: 48, w: 384, d: 288 },          // 地面の格子（m）

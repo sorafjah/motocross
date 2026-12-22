@@ -1,6 +1,6 @@
 // コースの中心線・地形の高さマップ（three に依存しない。node でも動く）
-import { clamp, lerp, smooth, noise, fbm } from './util.js?v=20261222b';
-import { CFG } from './cfg.js?v=20261222b';
+import { clamp, lerp, smooth, noise, fbm } from './util.js?v=20261222c';
+import { CFG } from './cfg.js?v=20261222c';
 
 const cr = (a, b, c, d, t) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
 

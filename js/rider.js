@@ -1,7 +1,7 @@
 // 乗り手：1枚のスキンメッシュ。関節の位置から骨を決めるので、乗る姿勢も転倒も同じしくみで動く
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-import { Builder, loft, ring, tube, shell, v3, ball, partMaterial } from './geo.js?v=20261222b';
-import { lerp, smooth, clamp, noise, damp } from './util.js?v=20261222b';
+import { Builder, loft, ring, tube, shell, v3, ball, partMaterial } from './geo.js?v=20261222c';
+import { lerp, smooth, clamp, noise, damp } from './util.js?v=20261222c';
 const V3 = THREE.Vector3;
 // 関節番号
 export const J = { pel: 0, chest: 1, head: 2, shL: 3, elL: 4, haL: 5, shR: 6, elR: 7, haR: 8, hipL: 9, knL: 10, anL: 11, hipR: 12, knR: 13, anR: 14, toL: 15, toR: 16 };

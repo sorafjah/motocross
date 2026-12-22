@@ -1,13 +1,13 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-import { CFG, COURSES, VERSION } from './cfg.js?v=20261222b';
-import { clamp, lerp, smooth, damp, angDiff, rng } from './util.js?v=20261222b';
-import { buildTrack } from './track.js?v=20261222b';
-import { makeBike, stepBike, stepAI, track, respawn, pilot, collide } from './phys.js?v=20261222b';
-import { World, FIN, GATE } from './world.js?v=20261222b';
-import { BikeModel } from './bike.js?v=20261222b';
-import { RiderModel, J } from './rider.js?v=20261222b';
-import { FX } from './fx.js?v=20261222b';
-import { Sound } from './audio.js?v=20261222b';
+import { CFG, COURSES, VERSION } from './cfg.js?v=20261222c';
+import { clamp, lerp, smooth, damp, angDiff, rng } from './util.js?v=20261222c';
+import { buildTrack } from './track.js?v=20261222c';
+import { makeBike, stepBike, stepAI, track, respawn, pilot, collide } from './phys.js?v=20261222c';
+import { World, FIN, GATE } from './world.js?v=20261222c';
+import { BikeModel } from './bike.js?v=20261222c';
+import { RiderModel, J } from './rider.js?v=20261222c';
+import { FX } from './fx.js?v=20261222c';
+import { Sound } from './audio.js?v=20261222c';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), touch = Q.has('touch') || matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 1;
 document.body.classList.toggle('nokey', touch); $('ver').textContent = 'v' + VERSION;
@@ -85,7 +85,7 @@ const VN = ['うしろから', 'たかいところから', 'ちかく', 'ヘル�
 function view() { S.view = (S.view + 1) % 4; S.camA = null; toast('カメラ：' + VN[S.view], S.view === 1 ? 'さきの コースが みえる' : ''); }
 $('bView').onclick = () => { view(); snd.ui(); }; $('bSnd').onclick = () => { snd.setMute(!snd.mute); $('bSnd').classList.toggle('off', snd.mute); }; $('bHelp').onclick = () => { if (S.mode === 'menu' || S.mode === 'load' || !$('result').classList.contains('hide')) return; if (S.help) { start(); return; } S.help = true; S.paused = true; snd.quiet(); $('menu').classList.remove('hide'); $('go').textContent = 'つづける'; lock(true); };
 $('go').onclick = start; $('again').onclick = start; $('back').onclick = menu;
-const LT = { 1: 'アクセルは じどう。まがるだけで はしれる。ころばない。', 2: 'じぶんで アクセルと ブレーキ。すこし てだすけが つく。', 3: 'てだすけなし。かたむきも じぶんで。ライバルが はやい。3しゅう。' };
+const LT = { 1: 'アクセルは じどう。まがるだけ。ころばない。', 2: 'じぶんで アクセルと ブレーキ。すこし てだすけが つく。', 3: 'てだすけなし。かたむきも じぶんで。ライバルが はやい。3しゅう。' };
 COURSES.forEach((c, i) => { const b = document.createElement('button'); b.innerHTML = `<span class="th" style="background:${i ? 'linear-gradient(#5b6fae,#f0a060 48%,#b5642e 52%,#8f4720)' : 'linear-gradient(#5f9fe0,#cfe4f3 48%,#5f8f3a 52%,#80552f)'}"></span>${i ? '<ruby>夕日<rt>ゆうひ</rt></ruby>の<ruby>谷<rt>たに</rt></ruby>' : 'みどりの<ruby>丘<rt>おか</rt></ruby>'}`; b.onclick = async () => { if (S.mode !== 'menu' || i === S.course) return; pick(); b.classList.add('on'); await load(i); pick(); }; $('oCourse').append(b); });
 for (const k of [1, 2, 3]) { const b = document.createElement('button'); b.textContent = CFG.levels[k].name; b.onclick = () => { if (S.help) return; S.level = k; pick(); snd.ui(); }; $('oLevel').append(b); }
 function pick() { [...$('oCourse').children].forEach((b, i) => b.classList.toggle('on', i === S.course)); [...$('oLevel').children].forEach((b, i) => b.classList.toggle('on', i + 1 === S.level)); $('lvTx').textContent = LT[S.level]; }

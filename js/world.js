@@ -1,10 +1,10 @@
 // 地面・木・草・かんばん・観客など、コースの景色
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-import { clamp, lerp, smooth, noise, fbm, rng } from './util.js?v=20261222b';
-import { Builder, tube, loft, ring, v3, shell, cyl, ball, boxy, plate } from './geo.js?v=20261222b';
-import * as TX from './tex.js?v=20261222b';
-import { makeSky, THEMES } from './sky.js?v=20261222b';
-import { CFG } from './cfg.js?v=20261222b';
+import { clamp, lerp, smooth, noise, fbm, rng } from './util.js?v=20261222c';
+import { Builder, tube, loft, ring, v3, shell, cyl, ball, boxy, plate } from './geo.js?v=20261222c';
+import * as TX from './tex.js?v=20261222c';
+import { makeSky, THEMES } from './sky.js?v=20261222c';
+import { CFG } from './cfg.js?v=20261222c';
 let T = null; const tex = () => T || (T = { dirt: TX.dirtTex(), rut: TX.rutTex(), grass: TX.grassTex(), tuft: TX.tuftTex(0), leaf: TX.leafTex('leaf'), pine: TX.leafTex('pine'), bark: TX.barkTex(), ban: TX.bannerTex() });
 export const FIN = 34, GATE = 7;
 
