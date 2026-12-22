@@ -1,10 +1,10 @@
 // 地面・木・草・かんばん・観客など、コースの景色
-import * as THREE from 'three';
-import { clamp, lerp, smooth, noise, fbm, rng } from './util.js';
-import { Builder, tube, loft, ring, v3, shell, cyl, ball, boxy, plate } from './geo.js';
-import * as TX from './tex.js';
-import { makeSky, THEMES } from './sky.js';
-import { CFG } from './cfg.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+import { clamp, lerp, smooth, noise, fbm, rng } from './util.js?v=20261222b';
+import { Builder, tube, loft, ring, v3, shell, cyl, ball, boxy, plate } from './geo.js?v=20261222b';
+import * as TX from './tex.js?v=20261222b';
+import { makeSky, THEMES } from './sky.js?v=20261222b';
+import { CFG } from './cfg.js?v=20261222b';
 let T = null; const tex = () => T || (T = { dirt: TX.dirtTex(), rut: TX.rutTex(), grass: TX.grassTex(), tuft: TX.tuftTex(0), leaf: TX.leafTex('leaf'), pine: TX.leafTex('pine'), bark: TX.barkTex(), ban: TX.bannerTex() });
 export const FIN = 34, GATE = 7;
 
@@ -155,8 +155,8 @@ diffuseColor.rgb=tc;`)
       for (const s of [-1, 1]) { for (const [a, b] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) bar([s * w + a, -1.2, b], [s * w + a, 5.7, b]); for (let y = -0.5; y < 5.6; y += 0.6) { bar([s * w - 0.25, y, 0.25], [s * w + 0.25, y + 0.6, 0.25], 0.018); bar([s * w - 0.25, y + 0.6, -0.25], [s * w + 0.25, y, -0.25], 0.018); bar([s * w + 0.25, y, -0.25], [s * w + 0.25, y + 0.6, 0.25], 0.018); bar([s * w - 0.25, y, -0.25], [s * w - 0.25, y + 0.6, 0.25], 0.018); } }
       for (const [y, z] of [[5.7, -0.25], [5.7, 0.25], [4.5, -0.25], [4.5, 0.25]]) bar([-w, y, z], [w, y, z]); const m = new THREE.Mesh(B2.build(), solid); m.castShadow = true; this.g.add(m);
       const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#111'; g.fillRect(0, 0, 1024, 128); for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) { if (i < 7 || i > 24) { g.fillStyle = '#fff'; g.fillRect(i * 32, j * 32, 32, 32); } } g.fillStyle = '#d3261c'; g.fillRect(224, 0, 576, 128); g.fillStyle = '#fff'; g.font = 'italic 900 104px "Arial Black",Arial,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FINISH', 512, 70); const tx = this.own(new THREE.CanvasTexture(c)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const bm = this.own(new THREE.MeshLambertMaterial({ map: tx, side: THREE.FrontSide })); for (const s of [1, -1]) { const q = new THREE.Mesh(new THREE.PlaneGeometry(2 * w - 0.3, 1.25), bm); q.matrixAutoUpdate = false; q.matrix.copy(M).multiply(new THREE.Matrix4().makeRotationY(s > 0 ? Math.PI : 0)).multiply(new THREE.Matrix4().makeTranslation(0, 5.1, 0.32)); this.g.add(q); } }
-    // スタートゲート：10人分のバーが手前にたおれる
-    { this.gate = new THREE.Group(); const p = at(GATE, 0); this.gate.position.set(p.x, p.y + 0.02, p.z); this.gate.rotation.y = Math.atan2(pos.tx, pos.tz); const B3 = new Builder(); for (let i = 0; i < 10; i++) { const x = (i - 4.5) * 1.02; B3.add(tube([[x - 0.44, 0, 0], [x - 0.44, 0.52, 0], [x + 0.44, 0.52, 0], [x + 0.44, 0, 0]], 0.022, { seg: 7, steps: 24, curve: false }), { color: i % 2 ? 0xd9dce0 : 0xe0a512 }); B3.add(cyl(v3(x - 0.44, 0.27, 0), v3(x + 0.44, 0.27, 0), 0.016, 6), { color: 0xb9bcc0 }); } this.bar = new THREE.Mesh(B3.build(), solid); this.bar.castShadow = true; this.gate.add(this.bar); const B4 = new Builder(); B4.add(boxy([0, -0.03, 0], [10.4, 0.06, 0.12]), { color: 0x4a3626 }); this.gate.add(new THREE.Mesh(B4.build(), solid)); this.g.add(this.gate); }
+    // スタートゲート：人数分のバーが手前にたおれる
+    { this.gate = new THREE.Group(); const p = at(GATE, 0); this.gate.position.set(p.x, p.y + 0.02, p.z); this.gate.rotation.y = Math.atan2(pos.tx, pos.tz); const B3 = new Builder(); const gn = CFG.race.riders; for (let i = 0; i < gn; i++) { const x = (i - (gn - 1) / 2) * 1.3; B3.add(tube([[x - 0.56, 0, 0], [x - 0.56, 0.52, 0], [x + 0.56, 0.52, 0], [x + 0.56, 0, 0]], 0.022, { seg: 7, steps: 24, curve: false }), { color: i % 2 ? 0xd9dce0 : 0xe0a512 }); B3.add(cyl(v3(x - 0.56, 0.27, 0), v3(x + 0.56, 0.27, 0), 0.016, 6), { color: 0xb9bcc0 }); } this.bar = new THREE.Mesh(B3.build(), solid); this.bar.castShadow = true; this.gate.add(this.bar); const B4 = new Builder(); B4.add(boxy([0, -0.03, 0], [gn * 1.3, 0.06, 0.12]), { color: 0x4a3626 }); this.gate.add(new THREE.Mesh(B4.build(), solid)); this.g.add(this.gate); }
     // パドック：テントとトラック
     { const r = rng(t.course.seed + 3), sp = []; for (let i = 0; i < 4000 && sp.length < 15; i++) { const x = (r() - 0.5) * 300, z = (r() - 0.5) * 230, d = this.dist(x, z); if (d < half + 9 || d > half + 26) continue; if (sp.some(q => Math.hypot(q.x - x, q.z - z) < 10) || this.near.some(q => Math.hypot(q.x - x, q.z - z) < 4.5)) continue; sp.push({ x, z }); }
       const cols = [0x1b4fd0, 0xd62d22, 0xf3f3f0, 0xf2b705, 0x16181c, 0x158f55]; sp.forEach((q, i) => { const y = t.height(q.x, q.z), a = r() * 6.28, M = new THREE.Matrix4().makeRotationY(a).setPosition(q.x, y, q.z), A = (g, c, o = {}) => B.add(g, { color: c, mat: M, ...o }); const c = cols[i % 6];

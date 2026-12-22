@@ -10,19 +10,18 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222">
+<link rel="stylesheet" href="style.css?v=20261222b">
 <script type="importmap">{"imports":{
 "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
-"./js/util.js":"./js/util.js?v=20261222","./js/cfg.js":"./js/cfg.js?v=20261222","./js/track.js":"./js/track.js?v=20261222","./js/phys.js":"./js/phys.js?v=20261222","./js/geo.js":"./js/geo.js?v=20261222","./js/bike.js":"./js/bike.js?v=20261222","./js/rider.js":"./js/rider.js?v=20261222","./js/tex.js":"./js/tex.js?v=20261222","./js/sky.js":"./js/sky.js?v=20261222","./js/world.js":"./js/world.js?v=20261222","./js/fx.js":"./js/fx.js?v=20261222","./js/audio.js":"./js/audio.js?v=20261222"
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
 }}</script>
 </head>
 <body>
-<!-- build 2026-12-22 -->
+<!-- build 2026-12-22b -->
 <canvas id="cv"></canvas><div id="vig"></div><div id="flash"></div>
 
 <div id="hud" class="hide">
-  <div id="pos"><b id="posN">1</b><i id="posS">い</i><span id="posT">/10</span></div>
+  <div id="pos"><b id="posN">1</b><i id="posS">い</i><span id="posT">/6</span></div>
   <div id="lap"><div><small>しゅう</small><b id="lapN">1</b><span id="lapT">/2</span></div><div id="time">0:00.0</div><div id="gap"></div></div>
   <canvas id="map" width="240" height="180"></canvas>
   <div id="meter"><canvas id="gauge" width="280" height="280"></canvas><b id="kmh">0</b><small>km/h</small><i id="gear">1</i></div>
@@ -40,7 +39,7 @@
 
 <div id="menu">
   <div class="card">
-    <header><h1><ruby>激走<rt>げきそう</rt></ruby>モトクロス</h1><p>どろをはねて、ジャンプでとべ！ 10<ruby>台<rt>だい</rt></ruby>のバイクレース</p></header>
+    <header><h1><ruby>激走<rt>げきそう</rt></ruby>モトクロス</h1><p>どろをはねて、ジャンプでとべ！ 6<ruby>台<rt>だい</rt></ruby>のバイクレース。みえかたは カメラボタンで かわる</p></header>
     <div class="cols">
       <section class="how">
         <h2>あそびかた</h2>
@@ -70,5 +69,10 @@
 <div id="result" class="hide"><div class="card"><h1 id="rT"></h1><div id="rB"></div><ol id="rL"></ol><div class="btns"><button id="again">もういちど</button><button id="back" class="sub">コースをえらぶ</button></div></div></div>
 <div id="load"><b>コースを つくっています</b><div><i id="lb"></i></div></div>
 <div id="rot"><div class="ph"></div><p><ruby>横向<rt>よこむ</rt></ruby>きに してね</p></div>
-<script type="module" src="js/main.js?v=20261222"></script>
+<script>
+// ゲーム本体を読みこめなかったとき、黒い画面のままにせず知らせる
+(function(){var ng=function(){var l=document.getElementById('load');if(window.__game||!l||/off/.test(l.className))return;var t=l.querySelector('b');if(t)t.innerHTML='よみこめませんでした。<br>もういちど ひらくか、あたらしい きかいで ためしてください';};
+window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT')ng();else if(!window.__game)ng();},true);window.addEventListener('unhandledrejection',ng);})();
+</script>
+<script type="module" src="js/main.js?v=20261222b"></script>
 </body></html>

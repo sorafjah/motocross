@@ -1,7 +1,7 @@
 // 調整値はここにまとめる
-export const VERSION = '2026-12-22';
+export const VERSION = '2026-12-22b';
 export const CFG = {
-  race: { laps: 3, riders: 10 },
+  race: { laps: 3, riders: 6 },
   grid: { cell: 0.5, chunk: 48, w: 384, d: 288 },          // 地面の格子（m）
   bike: {
     g: 10.2, half: 0.74, wheelR: 0.345, len: 0.74, travel: 0.31,   // len=車輪がのびきったときの 重心→車軸
@@ -16,7 +16,7 @@ export const CFG = {
     2: { name: 'ふつう', steer: 0.25, steer0: 0.35, gas: false, pitch: 6, land: 0.8, crash: true, crashAng: 1.15, crashImp: 17, ai: 0.985, laps: 2 },
     3: { name: 'ほんき', steer: 0, steer0: 0, gas: false, pitch: 2.2, land: 0.25, crash: true, crashAng: 0.8, crashImp: 14, ai: 1.075, laps: 3 },
   },
-  cam: { dist: 4.6, high: 1.75, look: 1.0, fov: 60, fovSpeed: 16 },
+  cam: { dist: 4.6, high: 1.75, look: 1.0, fov: 60, fovSpeed: 16, highDist: 7.6, highUp: 4.3, highAhead: 12, airFollow: 0.5 },  // airFollow: ジャンプ中、カメラが高さを追う割合
   crashTime: 2.4,
 };
 

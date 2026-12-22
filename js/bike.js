@@ -1,8 +1,8 @@
 // モトクロッサーの3Dモデル（すべてコードで生成）
 // 座標：z が前、x が左、y=0 が（ふつうに沈んだときの）地面
-import * as THREE from 'three';
-import { Builder, tube, loft, ring, shell, plate, cyl, ball, boxy, v3, partMaterial } from './geo.js';
-import { lerp, smooth, clamp } from './util.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+import { Builder, tube, loft, ring, shell, plate, cyl, ball, boxy, v3, partMaterial } from './geo.js?v=20261222b';
+import { lerp, smooth, clamp } from './util.js?v=20261222b';
 
 export const AX = { f: [0.345, 0.74], r: [0.345, -0.74], pivot: [0.44, -0.13] };
 const RAKE = 0.46; // フォークの寝かせ角

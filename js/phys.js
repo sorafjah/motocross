@@ -1,6 +1,6 @@
 // バイクの物理と、コンピューターの乗り手（three に依存しない。node でも動く）
-import { CFG } from './cfg.js';
-import { clamp, lerp, smooth, damp, angDiff, noise } from './util.js';
+import { CFG } from './cfg.js?v=20261222b';
+import { clamp, lerp, smooth, damp, angDiff, noise } from './util.js?v=20261222b';
 const B = CFG.bike, _n = { x: 0, y: 1, z: 0 }, _p = {};
 
 export function makeBike(tr, s, lat, id) {
@@ -78,15 +78,15 @@ export function stepBike(tr, b, dt, opt) {
   // 空中
   if (N <= 0) {
     if (b.air === 0) { b.airS = b.s; b.airTrim = 0; b.airPlan = null; }
-    b.air += dt;
+    b.air += dt; if (!b.airPlan) { b.airY0 = b.y; b.airPlan = plan(tr, b); }
     if (b.air > 0.12) {
-      if (!b.airPlan || b.airPlan.t < b.air - 0.1) b.airPlan = plan(tr, b);
+      if ( b.airPlan.t < b.air - 0.1) b.airPlan = plan(tr, b);
       const pl = b.airPlan, left = Math.max(0.05, pl.at - b.air);
       let goal = clamp(pl.slope, -0.7, 0.6); if (left > 0.5) goal = lerp(goal, clamp(Math.atan2(b.vy, Math.max(3, b.speed)) * 0.6, -0.6, 0.6), smooth(0.5, 1.1, left));
       const a = opt.pitch; tq += B.inertia * (a * a * 0.9 * (goal - b.pitch) - a * 1.75 * b.wp);
       tq += B.inertia * (I.pitch * B.airPitch + (gas - 0.35) * 0.35 - brk * 1.6);
       // 着地点が坂の頭や手前なら、ほんの少しだけ前後にずらす（チート）
-      if (opt.land && pl.j) { const err = clamp((pl.j.sweet - pl.s) / Math.max(0.3, left), -3.2, 3.2) * opt.land; ax += fx * err * 0.9; az += fz * err * 0.9; }
+      if (opt.land && pl.j) { const err = clamp((pl.j.sweet - pl.s) / Math.max(0.3, left), -1.1, 1.1) * opt.land; ax += fx * err * 0.9; az += fz * err * 0.9; }
       b.whip = damp(b.whip, I.steer * smooth(0.25, 0.7, left) * smooth(0.15, 0.4, b.air) * 0.95, 5, dt);
     }
     tq -= B.inertia * b.wp * 0.8;
@@ -123,7 +123,7 @@ function plan(tr, b) {
   while (t < 3.5) { t += h; vy -= B.g * h; x += b.vx * h; z += b.vz * h; y += vy * h; if (y < tr.height(x, z) && t > 0.1) break; }
   const sp = Math.max(0.1, b.speed), fx = b.vx / sp, fz = b.vz / sp, a = tr.height(x - fx * 0.7, z - fz * 0.7), c = tr.height(x + fx * 0.9, z + fz * 0.9);
   tr.locate(x, z, b.s + sp * t * 0.9, _p, 12); let j = null; for (const q of tr.jumps) if (b.airS > q.s0 - 1 && b.airS < q.land - 1 && _p.s > q.land - 6 && _p.s < q.end + 5) j = q;
-  return { t: b.air, at: b.air + t, slope: Math.atan2(c - a, 1.6), s: _p.s, j };
+  return { y: y + B.len + B.wheelR - 0.08, t: b.air, at: b.air + t, slope: Math.atan2(c - a, 1.6), s: _p.s, j };
 }
 
 export function track(tr, b) {

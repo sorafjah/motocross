@@ -1,6 +1,6 @@
 // コースの中心線・地形の高さマップ（three に依存しない。node でも動く）
-import { clamp, lerp, smooth, noise, fbm } from './util.js';
-import { CFG } from './cfg.js';
+import { clamp, lerp, smooth, noise, fbm } from './util.js?v=20261222b';
+import { CFG } from './cfg.js?v=20261222b';
 
 const cr = (a, b, c, d, t) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
 
@@ -128,7 +128,7 @@ function speedProfile(tr) {
   const { N, ds, K } = tr, v = new Float32Array(N);
   for (let i = 0; i < N; i++) { const k = Math.max(Math.abs(K[i]), 0.004); v[i] = Math.min(25, Math.sqrt((7.6 + 50 * Math.min(k, 0.1)) / k)); }
   for (const j of tr.jumps) {
-    const q = jumpSpeed(tr, j); j.v = q.v; j.ang = q.ang; j.sweet = q.land;
+    const q = jumpSpeed(tr, j); q.v *= 0.95; /* サスの反発で少し高く飛ぶぶん */ j.v = q.v; j.ang = q.ang; j.sweet = q.land;
     for (let s = j.lip - 7; s < j.land; s += ds) { const i = ((Math.round(s / ds) % N) + N) % N; v[i] = Math.min(v[i], q.v * 1.0); }
   }
   for (const f of tr.course.feats || []) if (f.t === 'whoops') for (let s = f.s - 2; s < f.s + f.n * f.gap; s += ds) { const i = ((Math.round(s / ds) % N) + N) % N; v[i] = Math.min(v[i], 14.5); }

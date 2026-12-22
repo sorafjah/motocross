@@ -1,5 +1,5 @@
 // 音：単気筒エンジンの「爆発」を1回ずつ計算して並べ、回転数に合わせて混ぜる
-import { clamp, rng } from './util.js';
+import { clamp, rng } from './util.js?v=20261222b';
 export class Sound {
   constructor() { this.ok = false; this.mute = false; this.v = []; }
   init() {

@@ -1,5 +1,5 @@
 // 形を作る道具：断面をつないで曲面を作り、色・金属感つきで1つにまとめる
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 const V3 = THREE.Vector3;
 export const v3 = (x, y, z) => new V3(x, y, z);
 

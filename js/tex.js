@@ -1,6 +1,6 @@
 // 地面・草・葉などのテクスチャ（すべて計算で作る）
-import * as THREE from 'three';
-import { noise, fbm, rng, clamp, smooth, lerp } from './util.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+import { noise, fbm, rng, clamp, smooth, lerp } from './util.js?v=20261222b';
 
 function data(n, f, { srgb = false, aniso = 8 } = {}) {
   const d = new Uint8Array(n * n * 4); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const c = f(x, y), i = (y * n + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = c[3] ?? 255; }
